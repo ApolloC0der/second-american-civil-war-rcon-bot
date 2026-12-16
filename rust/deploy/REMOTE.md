@@ -1,5 +1,7 @@
 # Host the Discord bot separately from Pavlov
 
+For Yoke or another host with SFTP access only, see [the SFTP setup](YOKE.md).
+
 This example connects one remote Pavlov instance to the standard `pavlov-bot.service`. SSH
 forwards RCON to a loopback port on the bot host. SSHFS mounts the Pavlov install so faction
 rosters, menu roles, player saves, and logs use the game server's files.

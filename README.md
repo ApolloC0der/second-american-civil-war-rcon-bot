@@ -38,6 +38,7 @@ changes nothing. Slash commands are registered on startup.
 The service setup, roster paths and deployment checks are in [rust/DEPLOY.md](rust/DEPLOY.md).
 To run the bot on a different Linux server from Pavlov, see the
 [SSH deployment guide](rust/deploy/REMOTE.md).
+For a managed Yoke server with SFTP access, use the [Yoke setup](rust/deploy/YOKE.md).
 
 ## Configuration
 

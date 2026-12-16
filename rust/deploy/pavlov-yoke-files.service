@@ -1,0 +1,17 @@
+[Unit]
+Description=Mount Yoke Pavlov files over SFTP
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=exec
+EnvironmentFile=/etc/pavlov-yoke/mount.env
+StandardInput=file:/etc/pavlov-yoke/sftp-password
+StandardOutput=journal
+StandardError=journal
+ExecStartPre=/usr/bin/mkdir -p /mnt/pavlov-yoke
+ExecStart=/usr/bin/sshfs -f -F /etc/pavlov-yoke/ssh_config -o password_stdin,reconnect,dir_cache=no,nosuid,nodev,noexec pavlov-yoke:${YOKE_SFTP_ROOT} /mnt/pavlov-yoke
+ExecStartPost=/bin/sh -ec 'until /usr/bin/mountpoint -q /mnt/pavlov-yoke; do /usr/bin/sleep 1; done'
+ExecStartPost=/usr/bin/test -d /mnt/pavlov-yoke/Pavlov/Saved/ModSave/ServerRoles
+ExecStop=/usr/bin/umount /mnt/pavlov-yoke
+TimeoutStartSec=30
