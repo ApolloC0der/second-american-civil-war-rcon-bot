@@ -36,6 +36,8 @@ connecting to anything. If the configuration is wrong it prints every problem at
 changes nothing. Slash commands are registered on startup.
 
 The service setup, roster paths and deployment checks are in [rust/DEPLOY.md](rust/DEPLOY.md).
+To run the bot on a different Linux server from Pavlov, see the
+[SSH deployment guide](rust/deploy/REMOTE.md).
 
 ## Configuration
 

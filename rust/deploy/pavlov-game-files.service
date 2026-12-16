@@ -1,0 +1,13 @@
+[Unit]
+Description=Mount the remote Pavlov installation over SSHFS
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=exec
+EnvironmentFile=/etc/pavlov-remote.env
+ExecStartPre=/usr/bin/mkdir -p /mnt/pavlov-game
+ExecStart=/usr/bin/sshfs -f -o reconnect -o dir_cache=no ${PAVLOV_SSH_SOURCE} /mnt/pavlov-game
+ExecStartPost=/bin/sh -ec 'until /usr/bin/mountpoint -q /mnt/pavlov-game; do /usr/bin/sleep 1; done'
+ExecStop=/usr/bin/umount /mnt/pavlov-game
+TimeoutStartSec=30

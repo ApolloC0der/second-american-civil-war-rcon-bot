@@ -1,0 +1,12 @@
+[Unit]
+Description=SSH tunnel to Pavlov RCON
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=forking
+EnvironmentFile=/etc/pavlov-remote.env
+ExecStart=/usr/bin/ssh -fNT -o ExitOnForwardFailure=yes -L ${RCON_FORWARD} pavlov-game
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=20
